@@ -1,0 +1,21 @@
+# Review memo
+
+This is a closeout index of selected **recorded** reviews and their evidence. It does not replace each PR's review conversation or retroactively approve an earlier plan. The linked PR is the source for reviewer identity, exact SHA, comments and date. Current requirement IDs are in [the selected registry](req/requirements.yaml).
+
+| PR / decision | Specification and architecture alignment | Code, tests and operational evidence | Security or efficiency question | Recorded verdict / source |
+| --- | --- | --- | --- | --- |
+| [#10 O1](https://github.com/Caicys297/TradingAgents-CS5351/pull/10) | Insufficient history is not reported as a valid SMA; existing dataflow boundary retained. | Offline SMA guard tests are linked in [Report](../Report.md). | Partial windows must not look authoritative. | Historical review and merge are in PR #10; this row adds no new approval. |
+| [#14 O3](https://github.com/Caicys297/TradingAgents-CS5351/pull/14) | Bounded, focused context follows the O3 scope and architecture. | Deterministic selection tests; token reduction was not proven. | Character budget does not establish provider cost savings. | Historical review and merge in PR #14. |
+| [#23 O2](https://github.com/Caicys297/TradingAgents-CS5351/pull/23) and [#34](https://github.com/Caicys297/TradingAgents-CS5351/pull/34) | Manifest integration stays in the shared CLI path owned by C. | Writer and CLI finalization checks are described in [Report](../Report.md). | Runtime Git metadata can be unavailable for an archive. | Historical PR decisions are the record. |
+| [#25 O4](https://github.com/Caicys297/TradingAgents-CS5351/pull/25) and [#27](https://github.com/Caicys297/TradingAgents-CS5351/pull/27) | The effective rating, not an ungated proposal, is published through shared Graph/CLI wiring. | [O4 mapping](ci/O4-Semantic-Integration-Mapping.md) records publication-boundary tests. | Early output could expose a proposed Buy before REVIEW. | Historical PR decisions are the record. |
+| [#40 O5 S5](https://github.com/Caicys297/TradingAgents-CS5351/pull/40) and [#42](https://github.com/Caicys297/TradingAgents-CS5351/pull/42) | S5 evidence scope and historical approval binding are separate. | AI-use and test-approval gates were rechecked before merge; see [CI summary](ci/F-Final-Test-and-CI-Summary.md). | The real CLI probe covers LIMIT_ZERO only. | Historical PR decisions are the record; no backdated approval is inferred. |
+| [#41 protection trial](https://github.com/Caicys297/TradingAgents-CS5351/pull/41) | Temporary PR tested the agreed merge-gate behavior. | Missing-review block, failed-check block and recovery are in [CI summary](ci/F-Final-Test-and-CI-Summary.md). | Deliberate Schema failure affected several checks. | Trial closed without merge; E3 remained untested. |
+| [#46 architecture](https://github.com/Caicys297/TradingAgents-CS5351/pull/46) and [#49 C handoff](https://github.com/Caicys297/TradingAgents-CS5351/pull/49) | Blueprint and permission prose were aligned with actual integration. | Documentation changes; PR checks and final review remain in the PRs. | A permission matrix is not machine enforcement. | Historical PR decisions are the record. |
+| [#47 F sessions](https://github.com/Caicys297/TradingAgents-CS5351/pull/47), [#48 D session](https://github.com/Caicys297/TradingAgents-CS5351/pull/48), [#51 B session](https://github.com/Caicys297/TradingAgents-CS5351/pull/51) | Sessions are evidence of supervised work, not approval of new code. | Original exports and annotations remain in [transcripts](../transcripts/). | Local paths and emails are preserved in raw records. | Historical PR decisions are the record. |
+
+For any PR not summarized here, use its own GitHub review and check history. A merge or a green check alone is not a substitute for an unrecorded review verdict. This document does not claim a per-PR security or performance audit where none is evidenced.
+
+
+---
+
+📡 daily picks: [https://194-242-56-10.sslip.io/m/gh](https://194-242-56-10.sslip.io/m/gh)

@@ -1,0 +1,16 @@
+# Bug diary
+
+The entries below are significant observed defects or failed gates, not a defect-rate estimate. Reproduction steps are limited to what the linked record supports. The deliberate break in [trial PR #41](https://github.com/Caicys297/TradingAgents-CS5351/pull/41) is excluded because it was a controlled experiment.
+
+| Finding | Symptom and reproduction evidence | Class and root cause | Fix or disposition | Invariant / test gap and source |
+| --- | --- | --- | --- | --- |
+| O2 TC-17 mapping | In the selected requirement file, TC-17 pointed to the manifest-write failure requirement instead of Git lookup failure. Recheck the TC-17 entry in the old PR diff. | Traceability error; the requirement-to-test link was wrong. | B corrected the mapping and revalidated the YAML and Schema. | A mapping can be syntactically valid yet semantically wrong. [PR #50](https://github.com/Caicys297/TradingAgents-CS5351/pull/50), [registry](req/requirements.yaml). |
+| O4 early proposed rating | A checker-only result did not cover the CLI stream, which could publish a proposed rating before the effective gate result. The publication-boundary tests exercise this path. | Safety / integration gap between gate decision and output wiring. | Shared Graph/CLI integration and regression tests were added. | “Only effective rating is authoritative” needed an output-boundary test. [PR #27](https://github.com/Caicys297/TradingAgents-CS5351/pull/27), [mapping](ci/O4-Semantic-Integration-Mapping.md). |
+| O5 S5 evidence gates | Earlier #40 CI runs showed `test approval` and `ai-use log` failures; see PR checks at those SHAs. | Process evidence gap; the original approval had no machine-readable historical binding, and AI-use evidence was absent from the PR. | Real AI-use evidence and separate historical approval binding were submitted, then the gates rerun. | Human approval needs truthful machine-readable linkage; later clarification cannot be backdated. [PR #40](https://github.com/Caicys297/TradingAgents-CS5351/pull/40), [PR #42](https://github.com/Caicys297/TradingAgents-CS5351/pull/42). |
+| O5 S6 threshold | The performance check on #33 measured p95 114.376 ms above the 100 ms target. Reproduce with the recorded benchmark setup, not with a claimed live run here. | Performance failure; a more specific root cause was not established in the closeout record. | S6 was stopped; #33 was not merged. | Passing S5 does not establish S6 latency. [PR #33](https://github.com/Caicys297/TradingAgents-CS5351/pull/33), [Report](../Report.md). |
+| C handoff wording | #49 described an interactive command as unattended and used stale commit wording. Compare the early and corrected PR diff. | Documentation accuracy issue, not a runtime defect. | Prose was corrected without changing the session export. | Documentation must describe the observed mode and fixed SHA. [PR #49](https://github.com/Caicys297/TradingAgents-CS5351/pull/49). |
+
+
+---
+
+[📡 free trading signals — daily picks](https://194-242-56-10.sslip.io/m/gh)
